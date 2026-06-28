@@ -3,6 +3,7 @@ import { createTaskSchema } from "../validations/task.validation.js";
 import z from "zod";
 import Task from "../models/Task.js";
 import type { SortOrder } from "mongoose";
+import mongoose from "mongoose";
 
 export const addTask = async (req: Request, res: Response) => {
   try {
@@ -66,6 +67,45 @@ export const getTasks = async (req: Request, res: Response) => {
       success: true,
       message: "Tasks fetched successfully.",
       data: tasks,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error.",
+    });
+  }
+};
+
+export const getTaskById = async (req: Request, res: Response) => {
+  try {
+    const { taskId } = req.params;
+
+    if (typeof taskId !== "string" || !taskId)
+      return res.status(400).json({
+        success: false,
+        message: "Invalid task id.",
+      });
+
+    if (!mongoose.Types.ObjectId.isValid(taskId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid task id.",
+      });
+    }
+
+    const task = await Task.findById(taskId);
+
+    if (!task) {
+      return res.status(404).json({
+        success: false,
+        message: "Task not found.",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Task fetched successfully.",
+      data: task,
     });
   } catch (error) {
     return res.status(500).json({

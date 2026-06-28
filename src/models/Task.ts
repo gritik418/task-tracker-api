@@ -1,4 +1,4 @@
-import mongoose, { Schema } from "mongoose";
+import mongoose, { Model, Schema } from "mongoose";
 
 const TaskSchema = new Schema(
   {
@@ -23,6 +23,7 @@ const TaskSchema = new Schema(
   { timestamps: true },
 );
 
-const Task = mongoose.models.Task || mongoose.model("Task", TaskSchema);
+const Task =
+  (mongoose.models.Task as Model<any>) || mongoose.model("Task", TaskSchema);
 
 export default Task;
