@@ -8,4 +8,6 @@ const createTaskSchema = z.object({
   priority: z.enum(TaskPriority).optional(),
 });
 
-export { createTaskSchema };
+const updateTaskSchema = createTaskSchema.partial();
+
+export { createTaskSchema, updateTaskSchema };
