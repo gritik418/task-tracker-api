@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import { createTaskSchema } from "../validations/task.validation.js";
 import z from "zod";
 import Task from "../models/Task.js";
+import type { SortOrder } from "mongoose";
 
 export const addTask = async (req: Request, res: Response) => {
   try {
@@ -31,6 +32,40 @@ export const addTask = async (req: Request, res: Response) => {
       success: true,
       message: "Task created successfully.",
       data: task,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error.",
+    });
+  }
+};
+
+export const getTasks = async (req: Request, res: Response) => {
+  try {
+    const { status, priority, search, sort = "newest" } = req.query;
+
+    const query: any = {};
+
+    if (status) query.status = status;
+    if (priority) query.priority = priority;
+
+    if (search) {
+      query.title = {
+        $regex: search,
+        $options: "i",
+      };
+    }
+
+    const sortOption: Record<string, SortOrder> =
+      sort === "oldest" ? { createdAt: 1 } : { createdAt: -1 };
+
+    const tasks = await Task.find(query).sort(sortOption);
+
+    return res.status(200).json({
+      success: true,
+      message: "Tasks fetched successfully.",
+      data: tasks,
     });
   } catch (error) {
     return res.status(500).json({

@@ -19,9 +19,6 @@ const TaskSchema = new Schema(
       enum: ["Low", "Medium", "High"],
       default: "Medium",
     },
-    dueDate: {
-      type: Date,
-    },
   },
   { timestamps: true },
 );

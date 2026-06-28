@@ -6,7 +6,6 @@ const createTaskSchema = z.object({
   description: z.string().trim().optional(),
   status: z.enum(TaskStatus).optional(),
   priority: z.enum(TaskPriority).optional(),
-  dueDate: z.coerce.date().optional(),
 });
 
 export { createTaskSchema };

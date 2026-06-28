@@ -4,7 +4,6 @@ export interface Task {
   description: String;
   status: TaskStatus;
   priority: TaskPriority;
-  dueDate: Date;
 }
 
 export enum TaskStatus {
