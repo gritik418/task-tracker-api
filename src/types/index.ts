@@ -7,13 +7,13 @@ export interface Task {
   dueDate: Date;
 }
 
-enum TaskStatus {
+export enum TaskStatus {
   TODO = "Todo",
   IN_PROGRESS = "In Progress",
   DONE = "Done",
 }
 
-enum TaskPriority {
+export enum TaskPriority {
   LOW = "Low",
   MEDIUM = "Medium",
   HIGH = "High",
